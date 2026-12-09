@@ -81,12 +81,19 @@ file. Source details are not logged by the wrapper.
 
 ## Supported Unraid container installation
 
-Existing `opensagetv-vibe-container` releases embed the tested JAR, copy it into
-`server/JARs`, and safely upserts the plugin property at startup. Do not edit
-`Sage.properties` with the obsolete `sed`/`sudo` commands from the historical
-project. The legacy CA template's `XMLTV EPG Provider` value remains
-`xmltv.XMLTVImportPlugin`, and XML source paths under `/mnt/user` are visible in
-the container below `/unraid`.
+Current stock `opensagetv-vibe-container` images keep upstream Core unchanged.
+Install this add-on through SageTV's plugin manager and configure its provider
+as described above; no importer is required merely to boot. Historical Vibe
+images seeded the JAR/registration, but that is not the modern stock workflow.
+Do not edit live `Sage.properties` with old `sed`/`sudo` commands. Existing XML
+source paths under `/mnt/user` are visible in the container below `/unraid`.
+
+Windows can use the same updated feed through a service-account-readable UNC
+path. Do not rely on a user-session drive mapping or a one-time feed copy.
+The qualified Windows185 setup uses FTA_60177/provider2/Generic/logos=true,
+matching232, and a separately authorized guide-only read-only share. Keep
+generator scripts, caches and credentials outside the exposed share view.
+Verify actual service import, not just an interactive user's Test-Path.
 
 Compile on the unified Ubuntu 26 build image, then move the finished container
 image to a low-CPU Unraid system. Building the plugin inside the running server

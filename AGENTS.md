@@ -6,18 +6,17 @@ Apply this policy to every task workflow, including dependency fixes across
 Vibe repositories. Fix and test necessary plugins and update the test-server
 plugin without asking again solely for repository-boundary approval.
 
-Prefer the Android client, then a stock-compatible plugin. Change non-stock
-`.232` Core only for a proven production defect that neither can correct;
-document the API gap and alternatives, keep optional negotiation and safe
-stock/older-client fallback, and run affected compatibility tests. Never patch
-Core merely to simplify testing.
+Prefer the client, then a stock-compatible plugin. `.232` is now stock too:
+preserve Sage.jar, stock FFmpeg and bundled Core natives. All server fixes use
+container OS/launcher changes or the plugin system, never a Core replacement.
+Keep external capabilities optional and run affected stock/older-client gates.
 
 Stock `.175` installation changes are limited to plugin installation/update.
 Do not modify its stock Sage.jar, stock FFmpeg, Core binaries, or server
 installation/configuration files. Preserve user settings, recordings and
 unrelated clients; reversible supported SageTV playback APIs remain allowed.
 
-Non-stock `.232` restarts are authorized for task updates without asking
+Stock `.232` restarts are authorized for task updates without asking
 again; coordinate them with active test guards and preserve data/settings.
   Always ask the user before restarting stock `.175`, even when it appears idle,
   unless an explicit user-granted bounded restart window is active. Record
@@ -58,10 +57,8 @@ requires it, and document that reason plus the selected gates.
 - Do not patch `Sage.jar`, add private MiniClient events, or change Core merely
   to make a test easier. Existing public APIs, the bounded MCP bridge, and
   external test tooling are the required first option.
-- Change Core only when the required production runtime behavior cannot be
-  expressed through the stock plugin/API boundary. Document the proven API
-  gap, keep the extension optional and negotiated with a safe stock fallback,
-  and verify older clients and installations remain unaffected.
+- A missing plugin/API capability does not authorize Core changes. Document
+  the limitation; use only stock-compatible client/container/plugin options.
 
 ## Pre-commit task-list maintenance
 

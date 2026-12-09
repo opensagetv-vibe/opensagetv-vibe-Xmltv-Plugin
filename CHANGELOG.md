@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Commission the existing3.6 Standard plugin on stock Windows185 through
+  normal manager/Configure/source setup, matching232's FTA_60177 feed/profile
+  and logos. Actual service-account import and107logos pass; no importer
+  binary, Core or stock FFmpeg change, and no publication.
+
 - Use canonical opensagetv-vibe-Xmltv-Plugin repository casing in metadata and
   future package links; preserve installed/importer identities and settings.
   Seven host contracts pass; no binary publication or physical qualification.

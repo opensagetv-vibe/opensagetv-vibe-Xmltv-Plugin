@@ -6,18 +6,16 @@ Apply this policy to every task workflow, including dependency fixes across
 Vibe repositories. Fix and test necessary plugins and update the test-server
 plugin without asking again solely for repository-boundary approval.
 
-Prefer the Android client, then a stock-compatible plugin. Change non-stock
-`.232` Core only for a proven production defect that neither can correct;
-document the API gap and alternatives, keep optional negotiation and safe
-stock/older-client fallback, and run affected compatibility tests. Never patch
-Core merely to simplify testing.
+Prefer the client, then a stock-compatible plugin. `.232` remains stock too;
+no replacement Sage.jar, stock FFmpeg or bundled Core natives. Use container
+OS/launcher or plugin changes only, with affected compatibility gates.
 
 Stock `.175` installation changes are limited to plugin installation/update.
 Do not modify its stock Sage.jar, stock FFmpeg, Core binaries, or server
 installation/configuration files. Preserve user settings, recordings and
 unrelated clients; reversible supported SageTV playback APIs remain allowed.
 
-Non-stock `.232` restarts are authorized for task updates without asking
+Stock `.232` restarts are authorized for task updates without asking
 again; coordinate them with active test guards and preserve data/settings.
   Always ask the user before restarting stock `.175`, even when it appears idle,
   unless an explicit user-granted bounded restart window is active. Record

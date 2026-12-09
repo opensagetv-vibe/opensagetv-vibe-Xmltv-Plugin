@@ -1,5 +1,9 @@
 # OpenSageTV Vibe XMLTV Import tasks
 
+PUBLISH-002 (Web owner),2026-12-09: source-only documentation/workflow update.
+Importer source and published3.6.0 runtime are unchanged; no duplicate runtime
+release or catalog version bump is needed. Recheck manifest/source CI.
+
 > **Pre-commit task maintenance:** Immediately before every repository commit, move
 > completed `[x]` items out of active sections and into
 > `## Checklist change ledger`. Preserve IDs, evidence, and context; never
@@ -8,7 +12,6 @@
 This is the only active XMLTV backlog. Completed work moves to the checklist
 change ledger; release evidence is also recorded in `CHANGELOG.md` and
 `HANDOFF.md`.
-
 
 - [ ] **XMLTV-PLUGIN-004 - Physical release qualification.** Before a binary
   release/catalog submission, qualify the Windows installer/filesystem and the
@@ -29,6 +32,34 @@ change ledger; release evidence is also recorded in `CHANGELOG.md` and
   redacted committed fixture and regression test.
 
 ## Checklist change ledger
+
+- [x] **XMLTV-WIN-001 - Configure stock Windows185 like stock232 (2026-11-24).**
+  Normal manager installs3.6/JARfb01c879; stock-STV Configure saves
+  FTA_60177/provider2/Generic/logos=true/TMDB=false. Approved read-only
+  VibeXmltvGuide share exposes the same updated feed, no stale copy or appdata
+  export; scripts/cache/configuration are vetoed, symlink traversal disabled.
+  Actual Windows LocalSystem import success=true/1feed/0failures, datasource
+  21397 complete,107logos and666current4h guide entries. Ordinary source wizard
+  finishes existing network tuner3 setup; original tuner0 preserved. User
+  explicitly allows temporary3 use while232 idle; release/restoration stays
+  MIM-WIN-001's responsibility. Stock37/INI unchanged. Compact RESULT.md under
+  artifacts/results/XMLTV-WIN-001. No publication/all-provider certification;
+  XMLTV-PLUGIN-004's independent release scope remains open.
+
+- [x] **XMLTV-PLUGIN-006 - Restore stock232 guide provider setup (2026-11-17).**
+  Proven missing provider/default epgdata.xml, not an importer binary defect.
+  Read-only175 FTA_60177/id2/shared xmltv_60177.xml selected as the same source.
+  Existing XMLTV3.6 Configure UI saved managed name/id/feed/Generic/logos=true;
+  normal stock source wizard reconfigured the SAME HDHR10703705-0 input, no
+  source removal, scan or direct property edit. Finish Source Setup shows one
+  input/FTA_60177. New datasource29245/provider2/download_complete=true; old
+  placeholder is retired by stock setup. Actual imports finish00:19:14Z and
+  00:22:59Z success=true/configurations1/1/feeds1/1/failures0.107channels and
+  107PNG logo files,647current4h programmes initially (moving-window count
+  naturally changes). Shared feed29742programmes Nov17..26;175 unchanged.
+  Compact artifacts/results/XMLTV-PLUGIN-006/RESULT.md owns setup evidence.
+  Web079 separately fixes its pre-existing invalid logo delivery URL; provider
+  setup is complete, not a Windows/binary release or all-parser certification.
 
 - [x] **PLUGIN-RENAME-001 (2026-10-21):** Canonical Xmltv-Plugin casing on
   GitHub/disk, package/manifest URLs and source metadata; installed/importer

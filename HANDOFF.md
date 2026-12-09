@@ -1,5 +1,55 @@
 # Handoff
 
+## Current2026-11-24 - XMLTV-WIN-001 Windows185 setup complete
+
+User requests the same XMLTV setup as232 while MIM-WIN-001 qualifies Windows
+playback. Normal stock plugin manager installs XMLTV3.6.0 successfully (Done-OK)
+without a JAR/Core copy. Configure/provider/source selection, Finish Source
+Setup and actual Windows LocalSystem import are complete.
+Reference232 is FTA_60177/id2/Generic/logos=true/TMDB=false, using the current
+shared xmltv_60177.xml. Windows originally has no importer/provider or guide.
+
+User explicitly approves a guide-only read-only share and temporarily borrowing
+tuner3 while232 is idle;175's0/1/2 stay untouched. Persistent VibeXmltvGuide
+share points only at the guide directory, read-only/nobody/no symlink traversal;
+scripts/cache/configuration are vetoed. Existing Samba-extra configuration is
+preserved in /boot/config/smb-extra.conf.vibe-xmltv-original, configuration-only
+reload, no SMB/service restart. Windows reads the21,743,169-byte current XML;
+script visibility is denied. UNC source is
+`\\192.168.10.175\VibeXmltvGuide\xmltv_60177.xml`, not a copied stale snapshot.
+Actual LocalSystem import12:24:27-12:25:02 Chicago reports success=true,
+configurations1/1/feeds1/1/failures0. Datasource21397/provider2 is complete,
+all107logos exist, and666current4h guide entries return. Network input3 is
+temporarily bound to2; original Windows input0 preserved. MIM-WIN-001 owns
+temporary tuner3 use/release, system-awake request and remaining playback
+gates. No175 SageTV change or232 setup change; no server/SMB restart.37stock
+files/INI unchanged. A transient LAN outage was bypassed only for the final
+wizard display with an owned loopback SSH browser route, not a plugin/Core
+patch. Compact RESULT.md/share/readback/summary evidence under
+artifacts/results/XMLTV-WIN-001. No publication/all-parser release claim.
+
+## Current2026-11-17 - XMLTV-PLUGIN-006 CLOSED / stock232 setup
+
+Configured through the existing plugin Configure UI and ordinary stock source
+wizard; reused exact HDHR10703705-0 input, no removal/rescan/direct config edit.
+Provider FTA_60177/id2/shared feed/Generic/logostrue saved. Normal Finish Source
+Setup confirms one source/new lineup. Two actual imports success=true/1feed/
+0failures, datasource29245/download_complete=true;107channels/107PNG logos and
+647initial4h programmes. Old placeholder retired by stock setup.175 read-only,
+Core hashes unchanged. Web079 owns its independent stale sagex logo URL fix;
+the XMLTV JAR did not need replacement. Windows/publication remain deferred.
+
+Original diagnosis:
+
+Read-only audit proves XMLTV3.6 enabled/registered but no provider properties;
+selected placeholder XMLTV Lineup867507149 repeatedly fails missing default
+epgdata.xml.175 read-only provider FTA_60177/id2/shared xmltv_60177.xml is valid,
+107channels/29742programmes Nov17..26, accessible via existing232/unraid mount.
+Complete setup through plugin Configure/public APIs and normal lineup setup,
+no direct live property/Core/native edits. Root standing stock policy supersedes
+historical non-stock232 exceptions in this repository. Web079 grid/080actions
+continue locally; no phone connected and no175 mutations/restart/publication.
+
 ## Canonical repository casing (2026-10-21)
 
 PLUGIN-RENAME-001 uses opensagetv-vibe-Xmltv-Plugin on GitHub and disk.
