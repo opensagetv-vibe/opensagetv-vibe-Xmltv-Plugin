@@ -48,7 +48,7 @@ change ledger; release evidence is also recorded in `CHANGELOG.md` and
 
 - [x] **XMLTV-PLUGIN-006 - Restore stock232 guide provider setup (2026-11-17).**
   Proven missing provider/default epgdata.xml, not an importer binary defect.
-  Read-only175 FTA_60177/id2/shared xmltv_60177.xml selected as the same source.
+  Read-only175 FTA_60177/id2/shared XMLTV feed selected as the same source.
   Existing XMLTV3.6 Configure UI saved managed name/id/feed/Generic/logos=true;
   normal stock source wizard reconfigured the SAME HDHR10703705-0 input, no
   source removal, scan or direct property edit. Finish Source Setup shows one

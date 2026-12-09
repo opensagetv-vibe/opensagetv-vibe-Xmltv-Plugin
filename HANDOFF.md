@@ -7,7 +7,7 @@ playback. Normal stock plugin manager installs XMLTV3.6.0 successfully (Done-OK)
 without a JAR/Core copy. Configure/provider/source selection, Finish Source
 Setup and actual Windows LocalSystem import are complete.
 Reference232 is FTA_60177/id2/Generic/logos=true/TMDB=false, using the current
-shared xmltv_60177.xml. Windows originally has no importer/provider or guide.
+shared XMLTV feed. Windows originally has no importer/provider or guide.
 
 User explicitly approves a guide-only read-only share and temporarily borrowing
 tuner3 while232 is idle;175's0/1/2 stay untouched. Persistent VibeXmltvGuide
@@ -15,8 +15,9 @@ share points only at the guide directory, read-only/nobody/no symlink traversal;
 scripts/cache/configuration are vetoed. Existing Samba-extra configuration is
 preserved in /boot/config/smb-extra.conf.vibe-xmltv-original, configuration-only
 reload, no SMB/service restart. Windows reads the21,743,169-byte current XML;
-script visibility is denied. UNC source is
-`\\192.168.10.175\VibeXmltvGuide\xmltv_60177.xml`, not a copied stale snapshot.
+script visibility is denied. The UNC source uses the guide-only share and the
+same current XMLTV feed, not a copied stale snapshot. Exact private paths stay
+in the ignored commissioning evidence, not the public source.
 Actual LocalSystem import12:24:27-12:25:02 Chicago reports success=true,
 configurations1/1/feeds1/1/failures0. Datasource21397/provider2 is complete,
 all107logos exist, and666current4h guide entries return. Network input3 is
@@ -43,7 +44,7 @@ Original diagnosis:
 
 Read-only audit proves XMLTV3.6 enabled/registered but no provider properties;
 selected placeholder XMLTV Lineup867507149 repeatedly fails missing default
-epgdata.xml.175 read-only provider FTA_60177/id2/shared xmltv_60177.xml is valid,
+epgdata.xml.175 read-only provider FTA_60177/id2/shared XMLTV feed is valid,
 107channels/29742programmes Nov17..26, accessible via existing232/unraid mount.
 Complete setup through plugin Configure/public APIs and normal lineup setup,
 no direct live property/Core/native edits. Root standing stock policy supersedes
