@@ -7,10 +7,11 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 def render():
-    names=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
+    names=subprocess.check_output(['git','-c',f'safe.directory={ROOT}','ls-files','-z','--cached','--others','--exclude-standard'],cwd=ROOT).decode().split('\0')
     result=[]
-    for name in sorted(filter(None,names)):
+    for name in sorted(set(filter(None,names))):
         if name=='PROJECT_MANIFEST.sha256': continue
+        if not (ROOT/name).is_file(): continue
         path=Path(name)
         if path.is_absolute() or '..' in path.parts or set(path.parts)&{'.deps','output','.git','__pycache__'}:
             raise ValueError('Private/generated source entry')

@@ -22,8 +22,8 @@ def properties(path):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stock-jar',type=Path,default=Path('/workspace/ffmpeg-plugin/.deps/stock/Sage.jar'))
-    parser.add_argument('--native-runtime',type=Path,default=Path('/work/sagetv/output/server'))
+    parser.add_argument('--stock-jar',type=Path,default=Path('/workspace/opensagetv-vibe-FFmpeg-Plugin/tmp/deps/stock/Sage.jar'))
+    parser.add_argument('--native-runtime',type=Path,default=Path('/workspace/sagetvopen-sagetv-server-java11-gpu/output/stock/server'))
     args=parser.parse_args()
     stock=args.stock_jar.resolve(strict=True)
     checksum=hashlib.sha256(stock.read_bytes()).hexdigest()
@@ -31,7 +31,7 @@ def main():
         raise RuntimeError('This gate requires the commissioned, unmodified stock JAR')
     runtime=args.native_runtime.resolve(strict=True)
     stage=Path(tempfile.mkdtemp(prefix='vibe-xmltv-stock-'))
-    output=ROOT/'artifacts/active/XMLTV-PLUGIN-003'
+    output=(ROOT.parent.parent / 'workspace/opensagetv-vibe-Xmltv-Plugin/tmp/active/XMLTV-PLUGIN-003')
     output.mkdir(parents=True,exist_ok=True)
     report={'task':'XMLTV-PLUGIN-003','stockCoreSha256Before':checksum,'status':'STARTING',
         'appdata':str(stage),'nativeRuntime':str(runtime),
@@ -53,7 +53,7 @@ def main():
         for name in ('SageTVPluginsV9.xml','SageTVPluginsV9Beta.xml'):
             (stage/name).write_text('<?xml version="1.0"?><PluginRepository version="1"/>\n')
         dev=stage/'SageTVPluginsDev.d'; dev.mkdir()
-        package=ROOT/'output/packages'
+        package=ROOT/'../../workspace/opensagetv-vibe-Xmltv-Plugin/output/packages'
         payload=next(package.glob('OpenSageTVVibeXMLTVPlugin-jar-*.zip'))
         shutil.copyfile(payload,dev/payload.name)
         tree=ET.parse(package/'OpenSageTVVibeXMLTVPlugin.xml')
@@ -62,7 +62,7 @@ def main():
         env=os.environ.copy(); env['LD_LIBRARY_PATH']=str(stage); env['HOME']=str(stage)
         java='/usr/lib/jvm/java-11-openjdk-amd64/bin/java'
         command=[java,'-Djava.awt.headless=true','-Djava.library.path='+str(stage),
-            '-cp','Sage.jar:JARs/*:'+str(ROOT/'output/test-classes'),
+            '-cp','Sage.jar:JARs/*:'+str(ROOT/'../../workspace/opensagetv-vibe-Xmltv-Plugin/output/test-classes'),
             'sage.Sage','0','0','x','sagetv Sage.properties']
         for attempt in range(3):
             marker=stage/'stock-plugin-result.properties'; marker.unlink(missing_ok=True)
@@ -85,7 +85,7 @@ def main():
         if report['status']!='PASS': raise RuntimeError('Restart did not qualify plugin')
         report['stockCoreSha256After']=hashlib.sha256((stage/'Sage.jar').read_bytes()).hexdigest()
         if report['stockCoreSha256After']!=checksum: raise RuntimeError('Stock JAR changed')
-        report['jarSha256']=hashlib.sha256((ROOT/'output/packages/XMLTVImportPlugin.jar').read_bytes()).hexdigest()
+        report['jarSha256']=hashlib.sha256((ROOT/'../../workspace/opensagetv-vibe-Xmltv-Plugin/output/packages/XMLTVImportPlugin.jar').read_bytes()).hexdigest()
         # Preserve a failed staging tree for diagnosis. On success it contains
         # only generated appdata and runtime copies, never user work.
         shutil.rmtree(stage)

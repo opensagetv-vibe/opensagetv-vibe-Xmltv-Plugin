@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+python3 "$root/workspace.py" >/dev/null
 # Select the established server compiler explicitly; Android and a newer image
 # default must not silently change this Java8 plugin's bytecode/toolchain.
 export JAVA_HOME="${XMLTV_JAVA_HOME:-/usr/lib/jvm/java-11-openjdk-amd64}"
 test -x "$JAVA_HOME/bin/javac" || { echo 'ERROR: JDK11 is required by the XMLTV build' >&2; exit 1; }
 export PATH="$JAVA_HOME/bin:$PATH"
-sage_jar="${SAGETV_JAR:-${SAGE_JAR:-/workspace/ffmpeg-plugin/.deps/stock/Sage.jar}}"
+sage_jar="${SAGETV_JAR:-${SAGE_JAR:-/workspace/opensagetv-vibe-FFmpeg-Plugin/tmp/deps/stock/Sage.jar}}"
 src="$root/SAGETV_SERVER_ROOT_Contents/xmltv_src"
-out="$root/output"
+out="$root/../../workspace/opensagetv-vibe-Xmltv-Plugin/output"
 test -f "$sage_jar" || { echo "ERROR: Sage.jar not found: $sage_jar" >&2; exit 1; }
 # Only disposable compiler classes are replaced. Keep canonical versioned
 # packages and prior compact results; never clear the entire output tree.

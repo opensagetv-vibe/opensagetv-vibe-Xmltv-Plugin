@@ -63,19 +63,19 @@ class PluginPackageTests(unittest.TestCase):
 
     def test_build_requires_stock_not_modified_core(self):
         source=(ROOT/'scripts/build.sh').read_text()
-        self.assertIn('/workspace/ffmpeg-plugin/.deps/stock/Sage.jar',source)
-        self.assertNotIn('/work/sagetv/output/server/Sage.jar',source)
+        self.assertIn('/workspace/opensagetv-vibe-FFmpeg-Plugin/tmp/deps/stock/Sage.jar',source)
+        self.assertNotIn('/workspace/sagetvopen-sagetv-server-java11-gpu/output/stock/server/Sage.jar',source)
         self.assertIn('--release 8',source)
         self.assertIn('java-11-openjdk',source)
 
     def test_untracked_provider_cannot_enter_resources(self):
         with tempfile.TemporaryDirectory(prefix='xmltv-resource-test-') as temporary:
-            root=Path(temporary); source=root/'SAGETV_SERVER_ROOT_Contents'; source.mkdir()
+            root=Path(temporary)/'projects/opensagetv-vibe-Xmltv-Plugin'; source=root/'SAGETV_SERVER_ROOT_Contents'; source.mkdir(parents=True)
             for name in package.RESOURCE_NAMES: (source/name).write_text('# canonical example\n')
             private='xmltv_private.xmltv.properties'
             (source/private).write_text('synthetic-secret=NOT_A_REAL_CREDENTIAL\n')
             package.resources(root)
-            output=root/'output/classes/xmltv/resources'
+            output=root/'../../workspace/opensagetv-vibe-Xmltv-Plugin/output/classes/xmltv/resources'
             self.assertFalse((output/private).exists())
             self.assertNotIn(private,(output/'index.txt').read_text())
 

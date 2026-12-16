@@ -32,7 +32,7 @@ def metadata(root=ROOT, require_approved=False):
 
 def resources(root=ROOT):
     source = root/'SAGETV_SERVER_ROOT_Contents'
-    output = root/'output/classes/xmltv/resources'
+    output = root/'../../workspace/opensagetv-vibe-Xmltv-Plugin/output/classes/xmltv/resources'
     # Do not glob arbitrary .properties files: a developer may have a private,
     # untracked feed configuration beside the historical example sources.
     names = sorted(RESOURCE_NAMES)
@@ -80,14 +80,14 @@ def inspect_jar(data):
 
 def package(root=ROOT, require_approved=False):
     values = metadata(root, require_approved)
-    classes = root/'output/classes'
+    classes = root/'../../workspace/opensagetv-vibe-Xmltv-Plugin/output/classes'
     entries = {'META-INF/MANIFEST.MF':b'Manifest-Version: 1.0\r\n\r\n'}
     for path in sorted((classes/'xmltv').rglob('*')):
         if path.is_symlink(): raise ValueError('Symlink in build')
         if path.is_file(): entries[path.relative_to(classes).as_posix()] = path.read_bytes()
     jar = archive(entries, values['RELEASE_DATE'])
     inspect_jar(jar)
-    output = root/'output/packages'; output.mkdir(parents=True,exist_ok=True)
+    output = root/'../../workspace/opensagetv-vibe-Xmltv-Plugin/output/packages'; output.mkdir(parents=True,exist_ok=True)
     # Keep the established JAR filename: two copies of xmltv.* must never be
     # installed under different names during migration from manual/container use.
     (output/'XMLTVImportPlugin.jar').write_bytes(jar)

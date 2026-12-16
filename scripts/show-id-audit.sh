@@ -2,8 +2,9 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-plugin_jar="$root/output/packages/XMLTVImportPlugin.jar"
-sage_jar="${SAGE_JAR:-/work/sagetv/output/server/Sage.jar}"
+python3 "$root/workspace.py" >/dev/null
+plugin_jar="$root/../../workspace/opensagetv-vibe-Xmltv-Plugin/output/packages/XMLTVImportPlugin.jar"
+sage_jar="${SAGE_JAR:-/workspace/sagetvopen-sagetv-server-java11-gpu/output/stock/server/Sage.jar}"
 
 if [[ ! -f "$plugin_jar" ]]; then
   echo "Missing $plugin_jar; build the plugin first." >&2
