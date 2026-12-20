@@ -34,6 +34,14 @@ change ledger; release evidence is also recorded in `CHANGELOG.md` and
 
 ## Checklist change ledger
 
+- [x] **XMLTV-RELEASE-360 (2026-12-19).** Published beta `v3.6.0` from
+  exact-head green CI; independently downloaded ZIP/JAR checksums match.
+  Fresh isolated stock-JAR manager lifecycle passed without changing Core.
+  SageTV catalog PR146 merged and generated catalog contains the package.
+  User explicitly waived the missing physical gate for this beta publication;
+  XMLTV-PLUGIN-004 remains open, not PASS. Evidence:
+  `../../workspace/opensagetv-vibe-Xmltv-Plugin/output/results/XMLTV-RELEASE-360/RESULT.md`.
+
 - [x] **XMLTV-PLUGIN-007 - Reused-logger import correction (2026-12-17).**
   A retained static logger prevented the temporary import log from being
   created on an isolated stock `.185` Docker lab. Close the old loggers before

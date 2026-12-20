@@ -2,6 +2,11 @@
 
 ## 2026-12-19 beta publication decision
 
+Published beta: https://github.com/opensagetv-vibe/opensagetv-vibe-Xmltv-Plugin/releases/tag/v3.6.0
+SageTV catalog PR146 is merged and its generated catalog contains the release.
+Exact-head checks, independently downloaded assets, and stock-JAR lifecycle
+evidence are in `../../workspace/opensagetv-vibe-Xmltv-Plugin/output/results/XMLTV-RELEASE-360/RESULT.md`.
+
 The user explicitly approved publication despite the unavailable native
 Windows `.185` physical test. Version 3.6.0 is therefore a beta release, not
 an XMLTV-PLUGIN-004 pass. The exact release package passed the importer suite,
