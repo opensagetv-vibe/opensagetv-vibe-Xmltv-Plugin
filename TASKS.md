@@ -1,8 +1,8 @@
 # OpenSageTV Vibe XMLTV Import tasks
 
-PUBLISH-002 (Web owner),2026-12-09: source-only documentation/workflow update.
-Importer source and published3.6.0 runtime are unchanged; no duplicate runtime
-release or catalog version bump is needed. Recheck manifest/source CI.
+Version 3.6.0 beta publication was explicitly authorized on 2026-12-19 with
+the native Windows and all-provider physical STV gate still open. Do not
+interpret release approval as a PASS for XMLTV-PLUGIN-004.
 
 > **Pre-commit task maintenance:** Immediately before every repository commit, move
 > completed `[x]` items out of active sections and into
@@ -13,11 +13,12 @@ This is the only active XMLTV backlog. Completed work moves to the checklist
 change ledger; release evidence is also recorded in `CHANGELOG.md` and
 `HANDOFF.md`.
 
-- [ ] **XMLTV-PLUGIN-004 - Physical release qualification.** Before a binary
-  release/catalog submission, qualify the Windows installer/filesystem and the
-  actual stock/SageMC STV Configure presentation with generated data, then
-  obtain publication approval. Isolated Linux stock-JAR/API evidence is not
-  Windows or physical STV proof. No private feed or existing lineup mutation.
+- [ ] **XMLTV-PLUGIN-004 - Physical release qualification.** After the
+  explicitly approved beta release, qualify the native Windows installer/
+  filesystem and actual stock/SageMC STV Configure presentation with generated
+  data before calling this generally qualified. Isolated Linux stock-JAR/API
+  evidence is not Windows or physical STV proof. No private feed or existing
+  lineup mutation.
 - [ ] **XMLTV-PLUGIN-005 - Retire legacy Core/container registration policy.**
   Original parent: replace Vibe Core's automatic importer discovery/property
   repair with the stock-compatible Standard wrapper. The alternative now works

@@ -22,7 +22,9 @@ Version3.6.0 adds a real SageTV **Standard plugin** around the existing XMLTV
 EPG importer. It builds against an **unmodified stock Sage.jar**, targets Java8
 bytecode, and uses only public SageTV property APIs. Linux/Windows packages use
 the same JAR; no Core modification, Android client, FFmpeg or MCP plugin is
-required. This conversion is not a public release/catalog submission yet.
+required. Version 3.6.0 is a beta release. Its stock-JAR plugin lifecycle and
+the verified guide import passed; native Windows installation and physical
+STV presentation across all providers remain unverified.
 
 Run `./opensagetv-vibe-dev.sh xmltv` from the sibling
 `opensagetv-vibe-build-env`
@@ -92,7 +94,7 @@ file. Source details are not logged by the wrapper.
 - Missing profiles/common defaults are seeded without overwriting user files.
   Example configurations stay under `.config/xmltv-examples`, outside automatic
   provider discovery; feeds/credentials are never packaged.
-- A future catalog release is a separate approval step. Validation and remaining
+- The beta release has explicit publication approval. Validation and remaining
   physical-platform limits are in `HANDOFF.md`/`TASKS.md`.
 
 ## Supported Unraid container installation

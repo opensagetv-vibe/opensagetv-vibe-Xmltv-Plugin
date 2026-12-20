@@ -1,5 +1,16 @@
 # Handoff
 
+## 2026-12-19 beta publication decision
+
+The user explicitly approved publication despite the unavailable native
+Windows `.185` physical test. Version 3.6.0 is therefore a beta release, not
+an XMLTV-PLUGIN-004 pass. The exact release package passed the importer suite,
+host contracts, and a fresh isolated stock-JAR manager install/restart/disable/
+re-enable/uninstall cycle with the protected Sage.jar hash unchanged. The
+remaining native Windows installer/filesystem, stock/SageMC physical Configure
+presentation, and all-provider feed qualification stay open. No production
+lineup or existing user feed was modified for this publication decision.
+
 ## 2026-12-17 isolated stock Docker XMLTV import correction
 
 The stock `.185` AMD/WSL Docker lab exposed a reused-static-logger failure:
@@ -9,8 +20,8 @@ redirecting the target and does not copy an absent optional temporary log.
 Java regression plus `dev.cmd all` passed. The normal SageTV manager installed
 development `3.6.0.20261217.2` in that exact stock lab. Its 21.5 MB verified
 feed imported with one successful configuration/feed, zero failures and 107
-viewable channels. This is not a public release or an all-provider/physical
-Windows STV qualification. The lab provider now has `.232`-matching
+viewable channels. That earlier development build was not a public release or
+an all-provider/physical Windows STV qualification. The lab provider now has `.232`-matching
 `logos=true`, but its post-change logo generation is not yet verified. Source
 and playback evidence is owned by the stock Docker result
 `../../workspace/sagetvopen-sagetv-server-java11-gpu/output/results/STOCK-020/AMD185_LIVE_GUIDE_20261217.md`.
@@ -127,8 +138,8 @@ this is not a Windows/physical-STV/private-corpus replay or a changed175/232.
 Two integration assertions were corrected from observed stock behavior:
 plugin identifiers are lowercase; initial Core EPG setup may create an empty
 property before this plugin owns it. No production behavior was changed to
-conceal those harness failures. Before public binary/catalog release finish
-XMLTV-PLUGIN-004 and request explicit approval (PUBLISH_APPROVED=false).
+conceal those harness failures. The user explicitly approved a beta binary/
+catalog release with XMLTV-PLUGIN-004 still open (PUBLISH_APPROVED=true).
 Build-env/container references follow the rename; internal mount unchanged.
 Legacy Vibe Core auto-discovery/container upsert are not removed by this
 conversion. Their separately qualified migration/retirement is005; the new
