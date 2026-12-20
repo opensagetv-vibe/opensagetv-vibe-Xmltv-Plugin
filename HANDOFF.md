@@ -1,5 +1,20 @@
 # Handoff
 
+## 2026-12-17 isolated stock Docker XMLTV import correction
+
+The stock `.185` AMD/WSL Docker lab exposed a reused-static-logger failure:
+an XMLTV provider import could succeed internally but its temporary log was
+absent and the caller reported failure. The plugin closes old loggers before
+redirecting the target and does not copy an absent optional temporary log.
+Java regression plus `dev.cmd all` passed. The normal SageTV manager installed
+development `3.6.0.20261217.2` in that exact stock lab. Its 21.5 MB verified
+feed imported with one successful configuration/feed, zero failures and 107
+viewable channels. This is not a public release or an all-provider/physical
+Windows STV qualification. The lab provider now has `.232`-matching
+`logos=true`, but its post-change logo generation is not yet verified. Source
+and playback evidence is owned by the stock Docker result
+`../../workspace/sagetvopen-sagetv-server-java11-gpu/output/results/STOCK-020/AMD185_LIVE_GUIDE_20261217.md`.
+
 ## Current local storage
 
 Run this project's `python workspace.py` from any directory to recreate

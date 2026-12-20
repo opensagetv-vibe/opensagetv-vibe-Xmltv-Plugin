@@ -33,6 +33,17 @@ change ledger; release evidence is also recorded in `CHANGELOG.md` and
 
 ## Checklist change ledger
 
+- [x] **XMLTV-PLUGIN-007 - Reused-logger import correction (2026-12-17).**
+  A retained static logger prevented the temporary import log from being
+  created on an isolated stock `.185` Docker lab. Close the old loggers before
+  selecting the temporary target and tolerate an absent optional temp log.
+  The Java regression and plugin build pass; manager-installed development
+  `3.6.0.20261217.2` imported the verified 21.5 MB feed with one successful
+  configuration/feed and zero failures, yielding 107 viewable channels.
+  This is not XMLTV-PLUGIN-004's all-provider/physical release qualification.
+  Evidence: stock owner
+  `../../workspace/sagetvopen-sagetv-server-java11-gpu/output/results/STOCK-020/AMD185_LIVE_GUIDE_20261217.md`.
+
 - [x] **XMLTV-WIN-001 - Configure stock Windows185 like stock232 (2026-11-24).**
   Normal manager installs3.6/JARfb01c879; stock-STV Configure saves
   FTA_60177/provider2/Generic/logos=true/TMDB=false. Approved read-only

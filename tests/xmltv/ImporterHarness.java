@@ -51,6 +51,8 @@ public final class ImporterHarness {
           if (r==short.class) return (short)1;
           return null;
         });
+    if (Boolean.getBoolean("xmltv.test.stale_logger"))
+      XMLTVImportPlugin.log("preexisting generic logger before provider import");
     boolean ok = new XMLTVImportPlugin().updateGuide("999", db);
     long channels=calls.getOrDefault("addChannelPublic",0L);
     long shows=calls.getOrDefault("addShowPublic2",0L)+calls.getOrDefault("addShowPublic",0L);

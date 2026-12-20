@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fix a reused-logger import failure when the temporary provider log was not
+  created. The isolated stock `.185` Docker lab now imports the verified
+  21.5 MB guide through development `3.6.0.20261217.2` with zero feed failures
+  and 107 viewable channels. Java regression and full local build pass; no
+  public binary release or all-provider qualification is implied.
+
 - Commission the existing3.6 Standard plugin on stock Windows185 through
   normal manager/Configure/source setup, matching232's FTA_60177 feed/profile
   and logos. Actual service-account import and107logos pass; no importer

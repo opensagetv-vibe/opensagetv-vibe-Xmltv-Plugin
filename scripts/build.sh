@@ -157,6 +157,12 @@ printf 'provider.name=Multiple Sources\nprovider.id=999\nxmltv.files=%s,%s\nlog.
 grep -q 'result=true channels=1 shows=2 uniqueShowIds=2 conflictingShowIds=0 airings=2' \
   "$out/test-results/multiple-sources.log"
 grep -q 'lineupStations=1' "$out/test-results/multiple-sources.log"
+(cd "$multi_work"; java -Dxmltv.test.currentTimeMillis=1787659500000 \
+  -Dxmltv.test.stale_logger=true \
+  -classpath "$out/test-classes:$out/classes:$sage_jar" xmltv.ImporterHarness multi.xml) \
+  | tee "$out/test-results/provider-log-transition.log"
+grep -q 'result=true channels=1 shows=2 uniqueShowIds=2 conflictingShowIds=0 airings=2' \
+  "$out/test-results/provider-log-transition.log"
 test -s "$multi_work/xmltv_Multiple_Sources.xml"
 test -s "$multi_work/xmltv_Multiple_Sources_2.xml"
 rm -rf "$multi_work"

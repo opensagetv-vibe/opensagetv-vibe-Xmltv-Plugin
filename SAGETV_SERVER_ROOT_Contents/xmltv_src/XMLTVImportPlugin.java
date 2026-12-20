@@ -1346,6 +1346,10 @@ public final class XMLTVImportPlugin implements sage.EPGImportPlugin,
         boolean providerInitialized = false;
         try {
 			File TEMP_LOG_FILE = new File("xmltv_" + aProviderId +"_temp.log");
+			// A prior provider lookup/import may still own the shared log printer.
+			// Switch it before choosing the temporary file, or the first lines go
+			// to the previous provider and the later copy fails on a missing file.
+			closeLoggers();
 			LOG_FILE=TEMP_LOG_FILE;
 			log("Version: " + this.ProgramVersion);
             log("updateGuide(" + aProviderId + ", " + aGuide + ")");
@@ -1380,7 +1384,10 @@ public final class XMLTVImportPlugin implements sage.EPGImportPlugin,
 					{
 						LOG_FILE = new File("xmltv_" + providerName + ".log");
 						//Copy all the data from temp log before the providerName was know
-						copyFileContentAppend(TEMP_LOG_FILE,LOG_FILE);
+						if (TEMP_LOG_FILE.isFile())
+							copyFileContentAppend(TEMP_LOG_FILE,LOG_FILE);
+						else
+							log("Temporary XMLTV log unavailable; continuing guide import");
 					}
 					else
 					{
